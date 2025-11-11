@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+- phpMyAdmin XML Dump
+- version 5.2.1
+- https://www.phpmyadmin.net
+-
+- Servidor: 127.0.0.1
+- Tiempo de generación: 11-11-2025 a las 20:36:00
+- Versión del servidor: 10.4.32-MariaDB
+- Versión de PHP: 8.0.30
+-->
+
+<pma_xml_export version="1.0" xmlns:pma="https://www.phpmyadmin.net/some_doc_url/">
+    <!--
+    - Structure schemas
+    -->
+    <pma:structure_schemas>
+        <pma:database name="bike_store" collation="utf8mb4_general_ci" charset="utf8mb4">
+            <pma:table name="categorias">
+                CREATE TABLE `categorias` (
+                  `category_id` int(11) NOT NULL AUTO_INCREMENT,
+                  `descripcion` varchar(100) NOT NULL,
+                  PRIMARY KEY (`category_id`)
+                ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+            </pma:table>
+            <pma:table name="customers">
+                CREATE TABLE `customers` (
+                  `customer_id` int(11) NOT NULL AUTO_INCREMENT,
+                  `first_name` varchar(100) NOT NULL,
+                  `last_name` varchar(100) NOT NULL,
+                  `imagen` varchar(250) DEFAULT NULL,
+                  `phone` varchar(25) DEFAULT NULL,
+                  `email` varchar(100) NOT NULL,
+                  `street` varchar(50) DEFAULT NULL,
+                  `city` varchar(50) DEFAULT NULL,
+                  `state` varchar(25) DEFAULT NULL,
+                  PRIMARY KEY (`customer_id`)
+                ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+            </pma:table>
+            <pma:table name="orders">
+                CREATE TABLE `orders` (
+                  `order_id` int(11) NOT NULL AUTO_INCREMENT,
+                  `customer_id` int(11) NOT NULL,
+                  `order_date` date NOT NULL,
+                  `user_id` int(11) NOT NULL,
+                  `estado` varchar(25) NOT NULL DEFAULT 'Pendiente',
+                  `total_amount` decimal(10,2) NOT NULL,
+                  PRIMARY KEY (`order_id`),
+                  KEY `fk_customer` (`customer_id`),
+                  CONSTRAINT `fk_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`customer_id`) ON DELETE CASCADE ON UPDATE CASCADE
+                ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+            </pma:table>
+            <pma:table name="order_items">
+                CREATE TABLE `order_items` (
+                  `order_item_id` int(11) NOT NULL AUTO_INCREMENT,
+                  `order_id` int(11) NOT NULL,
+                  `product_id` int(11) NOT NULL,
+                  `quantity` int(11) NOT NULL,
+                  `price` decimal(10,2) NOT NULL,
+                  `subtotal` decimal(10,2) GENERATED ALWAYS AS (`quantity` * `price`) STORED,
+                  PRIMARY KEY (`order_item_id`),
+                  KEY `order_id` (`order_id`),
+                  KEY `product_id` (`product_id`),
+                  CONSTRAINT `order_items_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`order_id`) ON DELETE CASCADE,
+                  CONSTRAINT `order_items_ibfk_2` FOREIGN KEY (`product_id`) REFERENCES `productos` (`product_id`) ON DELETE CASCADE
+                ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+            </pma:table>
+            <pma:table name="productos">
+                CREATE TABLE `productos` (
+                  `product_id` int(11) NOT NULL AUTO_INCREMENT,
+                  `product_name` varchar(200) NOT NULL,
+                  `model_year` smallint(6) NOT NULL,
+                  `price` decimal(10,2) NOT NULL,
+                  `imagen` varchar(255) DEFAULT NULL,
+                  `category_id` int(11) NOT NULL,
+                  `create_date` date DEFAULT NULL,
+                  `image` varchar(255) DEFAULT NULL,
+                  PRIMARY KEY (`product_id`),
+                  KEY `fk_categories` (`category_id`),
+                  CONSTRAINT `fk_categories` FOREIGN KEY (`category_id`) REFERENCES `categorias` (`category_id`) ON DELETE CASCADE ON UPDATE CASCADE
+                ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+            </pma:table>
+            <pma:table name="usuarios">
+                CREATE TABLE `usuarios` (
+                  `user_id` int(11) NOT NULL AUTO_INCREMENT,
+                  `usuario` varchar(50) NOT NULL,
+                  `password` varchar(255) NOT NULL,
+                  `email` varchar(100) DEFAULT NULL,
+                  `role` enum('admin','user') DEFAULT 'user',
+                  PRIMARY KEY (`user_id`)
+                ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+            </pma:table>
+        </pma:database>
+    </pma:structure_schemas>
+
+    <!--
+    - Base de datos: 'bike_store'
+    -->
+    <database name="bike_store">
+        <!-- Tabla categorias -->
+        <table name="categorias">
+            <column name="category_id">1</column>
+            <column name="descripcion">Surly Framaseet</column>
+        </table>
+        <table name="categorias">
+            <column name="category_id">2</column>
+            <column name="descripcion">Bicicleta </column>
+        </table>
+        <!-- Tabla customers -->
+        <table name="customers">
+            <column name="customer_id">1</column>
+            <column name="first_name">Delsy noelia</column>
+            <column name="last_name">Cuellar Chung</column>
+            <column name="imagen">assets/uploads/1762783846_Screenshot 2025-11-07 082421.png</column>
+            <column name="phone">77974161</column>
+            <column name="email">noeliachung270@gmail.com</column>
+            <column name="street">mercado abasto</column>
+            <column name="city">santa cruz</column>
+            <column name="state">santa cruz de la sierra</column>
+        </table>
+        <table name="customers">
+            <column name="customer_id">3</column>
+            <column name="first_name">Camila</column>
+            <column name="last_name">Melgar</column>
+            <column name="imagen">NULL</column>
+            <column name="phone">77974161</column>
+            <column name="email">noeliacuellar436@gmail.com</column>
+            <column name="street">mercado abasto</column>
+            <column name="city">santa cruz</column>
+            <column name="state">santa cruz de la sierra</column>
+        </table>
+        <table name="customers">
+            <column name="customer_id">4</column>
+            <column name="first_name">Delsy noelia</column>
+            <column name="last_name">Cuellar Chung</column>
+            <column name="imagen">NULL</column>
+            <column name="phone">77974161</column>
+            <column name="email">noeliacuellar436@gmail.com</column>
+            <column name="street">mercado abasto</column>
+            <column name="city">santa cruz</column>
+            <column name="state">santa cruz de la sierra</column>
+        </table>
+        <table name="customers">
+            <column name="customer_id">5</column>
+            <column name="first_name">Delsy Noelia</column>
+            <column name="last_name">Melgar</column>
+            <column name="imagen">NULL</column>
+            <column name="phone">77011817</column>
+            <column name="email">karencruz@gmail.com</column>
+            <column name="street"></column>
+            <column name="city"></column>
+            <column name="state">santa cruz de la sierra</column>
+        </table>
+        <!-- Tabla orders -->
+        <table name="orders">
+            <column name="order_id">2</column>
+            <column name="customer_id">1</column>
+            <column name="order_date">2025-11-10</column>
+            <column name="user_id">1</column>
+            <column name="estado">Anulado</column>
+            <column name="total_amount">800.00</column>
+        </table>
+        <!-- Tabla order_items -->
+        <!-- Tabla productos -->
+        <table name="productos">
+            <column name="product_id">1</column>
+            <column name="product_name">Montero</column>
+            <column name="model_year">0</column>
+            <column name="price">700.00</column>
+            <column name="imagen">NULL</column>
+            <column name="category_id">1</column>
+            <column name="create_date">NULL</column>
+            <column name="image">../uploads/images.jfif</column>
+        </table>
+        <table name="productos">
+            <column name="product_id">2</column>
+            <column name="product_name">Montero A400</column>
+            <column name="model_year">0</column>
+            <column name="price">800.00</column>
+            <column name="imagen">NULL</column>
+            <column name="category_id">2</column>
+            <column name="create_date">NULL</column>
+            <column name="image">../uploads/Screenshot 2025-11-07 082421.png</column>
+        </table>
+        <table name="productos">
+            <column name="product_id">3</column>
+            <column name="product_name">Riders 500</column>
+            <column name="model_year">0</column>
+            <column name="price">600.00</column>
+            <column name="imagen">NULL</column>
+            <column name="category_id">2</column>
+            <column name="create_date">NULL</column>
+            <column name="image">../uploads/Screenshot 2025-11-07 082421.png</column>
+        </table>
+        <!-- Tabla usuarios -->
+        <table name="usuarios">
+            <column name="user_id">1</column>
+            <column name="usuario">admin</column>
+            <column name="password"></column>
+            <column name="email">admin@biketore.com</column>
+            <column name="role">admin</column>
+        </table>
+    </database>
+</pma_xml_export>
